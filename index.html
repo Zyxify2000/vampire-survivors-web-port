@@ -17,7 +17,6 @@
     </style>
 
     <script>
-        // 1. Fix "Require" for Browser
         window.require = function(module) {
             if (module === 'fs' || module === 'path' || module === 'electron' || module === 'original-fs') {
                 return {
@@ -29,7 +28,6 @@
                 };
             }
         };
-        // 2. Mock Electron/Node environment
         window.process = { platform: 'web', env: {}, nextTick: function(f){setTimeout(f,0)} };
         window.module = { exports: {} };
     </script>
